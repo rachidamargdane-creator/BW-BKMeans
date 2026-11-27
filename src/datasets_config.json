@@ -1,0 +1,142 @@
+{
+  "_comment": "BW-BKMeans revision (SOIC 4282) - dataset definitions: file, target, excluded columns, variable types and semantic blocks (partition P0). Column indices are 0-based in the raw UCI file. Types: q = quantitative, c = qualitative (categorical), o = ordinal treated as quantitative by default.",
+
+  "heart": {
+    "file": "heart+disease/processed.cleveland.data",
+    "target": {"col": 13, "rule": "num > 0 (presence of heart disease)", "K": 2},
+    "variables": {
+      "0": ["age", "q"], "1": ["sex", "c"], "2": ["cp", "c"], "3": ["trestbps", "q"],
+      "4": ["chol", "q"], "5": ["fbs", "c"], "6": ["restecg", "c"], "7": ["thalach", "q"],
+      "8": ["exang", "c"], "9": ["oldpeak", "q"], "10": ["slope", "c"], "11": ["ca", "q"],
+      "12": ["thal", "c"]
+    },
+    "blocks": {
+      "B1 Clinical": ["age", "sex", "trestbps", "chol", "fbs"],
+      "B2 ECG and exercise test": ["restecg", "thalach", "oldpeak", "slope", "ca"],
+      "B3 Symptoms": ["cp", "exang", "thal"]
+    }
+  },
+
+  "adult": {
+    "file": ["adult/adult.data", "adult/adult.test"],
+    "target": {"col": 14, "rule": "income > 50K (trailing '.' removed in test file)", "K": 2},
+    "excluded": {"2": "fnlwgt (survey sampling weight, not a characteristic)", "3": "education (exact duplicate of education-num)"},
+    "variables": {
+      "0": ["age", "q"], "1": ["workclass", "c"], "4": ["education-num", "q"],
+      "5": ["marital-status", "c"], "6": ["occupation", "c"], "7": ["relationship", "c"],
+      "8": ["race", "c"], "9": ["sex", "c"], "10": ["capital-gain", "q"], "11": ["capital-loss", "q"],
+      "12": ["hours-per-week", "q"], "13": ["native-country", "c"]
+    },
+    "blocks": {
+      "B1 Demographic": ["age", "sex", "race", "native-country"],
+      "B2 Work": ["workclass", "occupation", "hours-per-week", "capital-gain", "capital-loss"],
+      "B3 Education and family": ["education-num", "marital-status", "relationship"]
+    }
+  },
+
+  "dermatology": {
+    "file": "dermatology/dermatology.data",
+    "target": {"col": 34, "rule": "6 diseases", "K": 6},
+    "variables": {
+      "0": ["erythema", "o"], "1": ["scaling", "o"], "2": ["definite_borders", "o"], "3": ["itching", "o"],
+      "4": ["koebner", "o"], "5": ["polygonal_papules", "o"], "6": ["follicular_papules", "o"],
+      "7": ["oral_mucosal", "o"], "8": ["knee_elbow", "o"], "9": ["scalp", "o"],
+      "10": ["family_history", "c"], "33": ["age", "q"],
+      "11": ["melanin_incontinence", "o"], "12": ["eosinophils", "o"], "13": ["PNL_infiltrate", "o"],
+      "14": ["fibrosis_papillary", "o"], "15": ["exocytosis", "o"], "16": ["acanthosis", "o"],
+      "17": ["hyperkeratosis", "o"], "18": ["parakeratosis", "o"], "19": ["clubbing_rete", "o"],
+      "20": ["elongation_rete", "o"], "21": ["thinning_suprapapillary", "o"], "22": ["spongiform_pustule", "o"],
+      "23": ["munro_microabcess", "o"], "24": ["focal_hypergranulosis", "o"], "25": ["disappearance_granular", "o"],
+      "26": ["vacuolisation_basal", "o"], "27": ["spongiosis", "o"], "28": ["saw_tooth_retes", "o"],
+      "29": ["follicular_horn_plug", "o"], "30": ["perifollicular_parakeratosis", "o"],
+      "31": ["mononuclear_infiltrate", "o"], "32": ["band_like_infiltrate", "o"]
+    },
+    "blocks": {
+      "B1 Clinical signs": ["erythema", "scaling", "definite_borders", "itching", "koebner", "polygonal_papules", "follicular_papules", "oral_mucosal", "knee_elbow", "scalp"],
+      "B2 Patient information": ["family_history", "age"],
+      "B3 Histopathological": ["melanin_incontinence", "eosinophils", "PNL_infiltrate", "fibrosis_papillary", "exocytosis", "acanthosis", "hyperkeratosis", "parakeratosis", "clubbing_rete", "elongation_rete", "thinning_suprapapillary", "spongiform_pustule", "munro_microabcess", "focal_hypergranulosis", "disappearance_granular", "vacuolisation_basal", "spongiosis", "saw_tooth_retes", "follicular_horn_plug", "perifollicular_parakeratosis", "mononuclear_infiltrate", "band_like_infiltrate"]
+    },
+    "note": "Ordinal scores 0-3 treated as quantitative by default; variant with qualitative coding kept for comment B.9."
+  },
+
+  "credit": {
+    "file": "credit+approval/crx.data",
+    "target": {"col": 15, "rule": "+ / -", "K": 2},
+    "variables": {
+      "0": ["A1", "c"], "1": ["A2", "q"], "2": ["A3", "q"], "3": ["A4", "c"], "4": ["A5", "c"],
+      "5": ["A6", "c"], "6": ["A7", "c"], "7": ["A8", "q"], "8": ["A9", "c"], "9": ["A10", "c"],
+      "10": ["A11", "q"], "11": ["A12", "c"], "12": ["A13", "c"], "13": ["A14", "q"], "14": ["A15", "q"]
+    },
+    "blocks": {
+      "B1 Personal": ["A1", "A2", "A6", "A7"],
+      "B2 Financial": ["A3", "A8", "A11", "A14", "A15"],
+      "B3 Status": ["A4", "A5", "A9", "A10", "A12", "A13"]
+    }
+  },
+
+  "hepatitis": {
+    "file": "hepatitis/hepatitis.data",
+    "target": {"col": 0, "rule": "1 = die, 2 = live", "K": 2},
+    "variables": {
+      "1": ["age", "q"], "2": ["sex", "c"], "3": ["steroid", "c"], "4": ["antivirals", "c"],
+      "5": ["fatigue", "c"], "6": ["malaise", "c"], "7": ["anorexia", "c"], "8": ["liver_big", "c"],
+      "9": ["liver_firm", "c"], "10": ["spleen_palpable", "c"], "11": ["spiders", "c"], "12": ["ascites", "c"],
+      "13": ["varices", "c"], "14": ["bilirubin", "q"], "15": ["alk_phosphate", "q"], "16": ["sgot", "q"],
+      "17": ["albumin", "q"], "18": ["protime", "q"], "19": ["histology", "c"]
+    },
+    "blocks": {
+      "B1 Demographics and treatment": ["age", "sex", "steroid", "antivirals"],
+      "B2 Symptoms and signs": ["fatigue", "malaise", "anorexia", "liver_big", "liver_firm", "spleen_palpable", "spiders", "ascites", "varices"],
+      "B3 Laboratory and histology": ["bilirubin", "alk_phosphate", "sgot", "albumin", "protime", "histology"]
+    }
+  },
+
+  "wisconsin": {
+    "file": "breast+cancer+wisconsin+diagnostic/wdbc.data",
+    "target": {"col": 1, "rule": "M / B", "K": 2},
+    "excluded": {"0": "patient ID"},
+    "variables": "columns 2-31, all quantitative",
+    "blocks": {
+      "B1 Mean features": "columns 2-11",
+      "B2 Standard error features": "columns 12-21",
+      "B3 Worst features": "columns 22-31"
+    }
+  },
+
+  "horse_colic": {
+    "file": ["horse+colic/horse-colic.data", "horse+colic/horse-colic.test"],
+    "target": {"col": 23, "rule": "surgical lesion? 1 = yes, 2 = no", "K": 2},
+    "excluded": {"0": "surgery? (treatment decision linked to the target)", "2": "hospital number (identifier)", "22": "outcome (other possible target)", "24-26": "type of lesion (codes derived from the target)", "27": "cp_data (pathology data present or not)"},
+    "variables": {
+      "1": ["age", "c"], "3": ["rectal_temperature", "q"], "4": ["pulse", "q"], "5": ["respiratory_rate", "q"],
+      "6": ["temperature_extremities", "c"], "7": ["peripheral_pulse", "c"], "8": ["mucous_membranes", "c"],
+      "9": ["capillary_refill", "c"], "10": ["pain", "c"], "11": ["peristalsis", "c"],
+      "12": ["abdominal_distension", "c"], "13": ["nasogastric_tube", "c"], "14": ["nasogastric_reflux", "c"],
+      "15": ["nasogastric_reflux_PH", "q"], "16": ["rectal_exam_feces", "c"], "17": ["abdomen", "c"],
+      "18": ["packed_cell_volume", "q"], "19": ["total_protein", "q"], "20": ["abdominocentesis_appearance", "c"],
+      "21": ["abdomcentesis_total_protein", "q"]
+    },
+    "blocks": {
+      "B1 Vital signs": ["age", "rectal_temperature", "pulse", "respiratory_rate"],
+      "B2 Clinical examination": ["temperature_extremities", "peripheral_pulse", "mucous_membranes", "capillary_refill", "pain", "peristalsis", "abdominal_distension", "nasogastric_tube", "nasogastric_reflux", "rectal_exam_feces", "abdomen"],
+      "B3 Laboratory": ["nasogastric_reflux_PH", "packed_cell_volume", "total_protein", "abdominocentesis_appearance", "abdomcentesis_total_protein"]
+    }
+  },
+
+  "drug": {
+    "file": "drug+consumption+quantified/drug_consumption.data",
+    "target": {"col": 18, "rule": "cannabis used in the last year (CL3-CL6) vs not (CL0-CL2)", "K": 2},
+    "excluded": {"0": "ID", "13-31 except 18": "other drugs (not used as features)"},
+    "variables": {
+      "1": ["age", "c"], "2": ["gender", "c"], "3": ["education", "c"], "4": ["country", "c"], "5": ["ethnicity", "c"],
+      "6": ["Nscore", "q"], "7": ["Escore", "q"], "8": ["Oscore", "q"], "9": ["Ascore", "q"], "10": ["Cscore", "q"],
+      "11": ["Impulsive", "q"], "12": ["SS", "q"]
+    },
+    "blocks": {
+      "B1 Demographics": ["age", "gender", "education", "country", "ethnicity"],
+      "B2 Personality (NEO-FFI-R)": ["Nscore", "Escore", "Oscore", "Ascore", "Cscore"],
+      "B3 Impulsivity and sensation seeking": ["Impulsive", "SS"]
+    },
+    "note": "Demographic variables are stored as quantified real values in the UCI file; they are treated as qualitative (one category per distinct value)."
+  }
+}
