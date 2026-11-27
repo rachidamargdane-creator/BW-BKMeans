@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "BW-BKMeans: Bi-Level Weighted Block K-means with Redundancy Regularization for Mixed Data"
+authors:
+  - family-names: Margdane
+    given-names: Rachida
+    affiliation: "Engineering Sciences Laboratory, National School of Applied Sciences, Ibn Tofail University, Kenitra, Morocco"
+  - family-names: Bentaleb
+    given-names: Youssef
+    affiliation: "Engineering Sciences Laboratory, National School of Applied Sciences, Ibn Tofail University, Kenitra, Morocco"
+license: MIT
+preferred-citation:
+  type: article
+  title: "A Bi-Level Weighted Block K-means with Redundancy Regularization for Mixed Data"
+  authors:
+    - family-names: Margdane
+      given-names: Rachida
+    - family-names: Bentaleb
+      given-names: Youssef
+  journal: "Statistics, Optimization and Information Computing"
+  year: 2027
